@@ -298,12 +298,10 @@ if __name__ == '__main__':
         selftest()
     else:
         init()
-       port = int(os.environ.get('PORT', 8766))
-       server = ThreadingHTTPServer(('0.0.0.0', port), Handler)
-       threading.Thread(target=scheduler, daemon=True).start()
-       print(f'Server running on port {port}')
+        port = int(os.environ.get('PORT', 8766))
+        server = ThreadingHTTPServer(('0.0.0.0', port), Handler)
         threading.Thread(target=scheduler, daemon=True).start()
-        print('Open http://127.0.0.1:8766 — Ctrl+C to stop')
+        print(f'Server running on port {port}')
         try:
             server.serve_forever()
         except KeyboardInterrupt:
