@@ -4,6 +4,7 @@ Test: python app.py --test
 SQLite is created automatically. Keep the process running for live monitoring.
 """
 import csv, io, json, sqlite3, time, threading, statistics, socket, ssl, ipaddress, http.client, sys, math
+import os
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from urllib.parse import urlsplit, urljoin, parse_qs
@@ -297,7 +298,10 @@ if __name__ == '__main__':
         selftest()
     else:
         init()
-        server = ThreadingHTTPServer(('127.0.0.1', 8766), Handler)
+       port = int(os.environ.get('PORT', 8766))
+       server = ThreadingHTTPServer(('0.0.0.0', port), Handler)
+       threading.Thread(target=scheduler, daemon=True).start()
+       print(f'Server running on port {port}')
         threading.Thread(target=scheduler, daemon=True).start()
         print('Open http://127.0.0.1:8766 — Ctrl+C to stop')
         try:
